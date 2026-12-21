@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 620" width="300" height="620" role="img" aria-label="DashboardActivity UI Preview">
+  <defs>
+    <clipPath id="scr"><rect x="12" y="12" width="276" height="596" rx="28"/></clipPath>
+    <style>
+      .t { font-family: "Segoe UI", system-ui, Arial, sans-serif; }
+    </style>
+  </defs>
+  <!-- Phone Frame -->
+  <rect x="4" y="4" width="292" height="612" rx="34" fill="#080912" stroke="#393C60" stroke-width="2"/>
+  <g clip-path="url(#scr)">
+    <!-- Screen Background BG -->
+    <rect x="12" y="12" width="276" height="596" fill="#0F1020"/>
+    <!-- Status bar -->
+    <text class="t" x="30" y="34" font-size="10" font-weight="600" fill="#A4A7C6">12:05</text>
+    <rect x="120" y="20" width="60" height="14" rx="7" fill="#080912"/>
+    <circle cx="256" cy="30" r="3.5" fill="#00CEC9"/>
+    <rect x="264" y="26" width="12" height="8" rx="2" fill="#A4A7C6"/>
+
+    <!-- Greeting Header -->
+    <text class="t" x="26" y="64" font-size="18" font-weight="700" fill="#FFFFFF">Good afternoon</text>
+    <text class="t" x="26" y="84" font-size="16" font-weight="700" fill="#FFFFFF">21 December</text>
+
+    <!-- Animated RingView (67%) -->
+    <g transform="translate(150, 146)">
+      <circle r="44" fill="none" stroke="#2C2E4A" stroke-width="10"/>
+      <circle r="44" fill="none" stroke="#00CEC9" stroke-width="10" stroke-linecap="round"
+              stroke-dasharray="276.46" stroke-dashoffset="276.46" transform="rotate(-90)">
+        <animate attributeName="stroke-dashoffset" values="276.46;91.2;91.2;276.46" keyTimes="0;0.24;0.82;1" dur="4.2s" repeatCount="indefinite"/>
+      </circle>
+      <text class="t" x="0" y="5" text-anchor="middle" font-size="18" font-weight="800" fill="#FFFFFF">67%</text>
+      <text class="t" x="0" y="19" text-anchor="middle" font-size="7.2" fill="#A4A7C6">tasks completed</text>
+    </g>
+
+    <!-- 2x2 Summary Tiles -->
+    <rect x="24" y="208" width="122" height="50" rx="12" fill="#1B1D36"/>
+    <text class="t" x="36" y="233" font-size="18" font-weight="700" fill="#00CEC9">2</text>
+    <text class="t" x="36" y="248" font-size="9.5" fill="#A4A7C6">Pending</text>
+
+    <rect x="154" y="208" width="122" height="50" rx="12" fill="#1B1D36"/>
+    <text class="t" x="166" y="233" font-size="18" font-weight="700" fill="#00CEC9">1</text>
+    <text class="t" x="166" y="248" font-size="9.5" fill="#A4A7C6">Overdue</text>
+
+    <rect x="24" y="266" width="122" height="50" rx="12" fill="#1B1D36"/>
+    <text class="t" x="36" y="291" font-size="18" font-weight="700" fill="#00CEC9">80%</text>
+    <text class="t" x="36" y="306" font-size="9.5" fill="#A4A7C6">Attendance</text>
+
+    <rect x="154" y="266" width="122" height="50" rx="12" fill="#1B1D36"/>
+    <text class="t" x="166" y="291" font-size="18" font-weight="700" fill="#00CEC9">3.50</text>
+    <text class="t" x="166" y="306" font-size="9.5" fill="#A4A7C6">Semester GPA</text>
+
+    <!-- Next deadlines -->
+    <text class="t" x="26" y="338" font-size="13" font-weight="700" fill="#FFFFFF">Next deadlines</text>
+    <rect x="24" y="346" width="252" height="46" rx="12" fill="#1B1D36"/>
+    <text class="t" x="36" y="362" font-size="11" font-weight="700" fill="#FFFFFF">OS Lab Report</text>
+    <text class="t" x="36" y="375" font-size="8.5" fill="#A4A7C6">Operating Systems  &#8226;  High priority</text>
+    <text class="t" x="36" y="387" font-size="8.5" font-weight="700" fill="#FF6B6B">Overdue by 1 day(s)</text>
+
+    <rect x="24" y="400" width="252" height="46" rx="12" fill="#1B1D36"/>
+    <text class="t" x="36" y="416" font-size="11" font-weight="700" fill="#FFFFFF">DBMS Quiz Prep</text>
+    <text class="t" x="36" y="429" font-size="8.5" fill="#A4A7C6">Databases  &#8226;  Medium priority</text>
+    <text class="t" x="36" y="441" font-size="8.5" font-weight="700" fill="#A4A7C6">Due tomorrow</text>
+
+    <!-- Focus minutes 7 days BarView -->
+    <text class="t" x="26" y="466" font-size="12" font-weight="700" fill="#FFFFFF">Focus minutes, last 7 days</text>
+    <rect x="24" y="474" width="252" height="60" rx="12" fill="#1B1D36"/>
+    <g transform="translate(34, 480)">
+      <rect x="10" y="40" width="14" height="0" rx="2" fill="#6C5CE7"><animate attributeName="y" values="40;28;28;40" keyTimes="0;0.24;0.84;1" dur="4.2s" repeatCount="indefinite"/><animate attributeName="height" values="0;12;12;0" keyTimes="0;0.24;0.84;1" dur="4.2s" repeatCount="indefinite"/></rect>
+      <rect x="44" y="38" width="14" height="2" rx="1" fill="#6C5CE7"/>
+      <rect x="78" y="40" width="14" height="0" rx="2" fill="#6C5CE7"><animate attributeName="y" values="40;20;20;40" keyTimes="0;0.26;0.84;1" dur="4.2s" repeatCount="indefinite"/><animate attributeName="height" values="0;20;20;0" keyTimes="0;0.26;0.84;1" dur="4.2s" repeatCount="indefinite"/></rect>
+      <rect x="112" y="40" width="14" height="0" rx="2" fill="#6C5CE7"><animate attributeName="y" values="40;14;14;40" keyTimes="0;0.28;0.84;1" dur="4.2s" repeatCount="indefinite"/><animate attributeName="height" values="0;26;26;0" keyTimes="0;0.28;0.84;1" dur="4.2s" repeatCount="indefinite"/></rect>
+      <rect x="146" y="40" width="14" height="0" rx="2" fill="#6C5CE7"><animate attributeName="y" values="40;26;26;40" keyTimes="0;0.30;0.84;1" dur="4.2s" repeatCount="indefinite"/><animate attributeName="height" values="0;14;14;0" keyTimes="0;0.30;0.84;1" dur="4.2s" repeatCount="indefinite"/></rect>
+      <rect x="180" y="40" width="14" height="0" rx="2" fill="#6C5CE7"><animate attributeName="y" values="40;8;8;40" keyTimes="0;0.32;0.84;1" dur="4.2s" repeatCount="indefinite"/><animate attributeName="height" values="0;32;32;0" keyTimes="0;0.32;0.84;1" dur="4.2s" repeatCount="indefinite"/></rect>
+      <rect x="214" y="40" width="14" height="0" rx="2" fill="#6C5CE7"><animate attributeName="y" values="40;18;18;40" keyTimes="0;0.34;0.84;1" dur="4.2s" repeatCount="indefinite"/><animate attributeName="height" values="0;22;22;0" keyTimes="0;0.34;0.84;1" dur="4.2s" repeatCount="indefinite"/></rect>
+      <text class="t" x="17" y="49" text-anchor="middle" font-size="6.5" fill="#A4A7C6">15</text>
+      <text class="t" x="51" y="49" text-anchor="middle" font-size="6.5" fill="#A4A7C6">16</text>
+      <text class="t" x="85" y="49" text-anchor="middle" font-size="6.5" fill="#A4A7C6">17</text>
+      <text class="t" x="119" y="49" text-anchor="middle" font-size="6.5" fill="#A4A7C6">18</text>
+      <text class="t" x="153" y="49" text-anchor="middle" font-size="6.5" fill="#A4A7C6">19</text>
+      <text class="t" x="187" y="49" text-anchor="middle" font-size="6.5" fill="#A4A7C6">20</text>
+      <text class="t" x="221" y="49" text-anchor="middle" font-size="6.5" fill="#A4A7C6">21</text>
+    </g>
+
+    <!-- About / Team button -->
+    <rect x="24" y="540" width="252" height="24" rx="8" fill="#1B1D36" stroke="#2C2E4A"/>
+    <text class="t" x="150" y="556" text-anchor="middle" font-size="9.5" font-weight="600" fill="#FFFFFF">ABOUT / TEAM</text>
+
+    <!-- Bottom Bar (Home active) -->
+    <rect x="12" y="570" width="276" height="38" fill="#1B1D36"/>
+    <text class="t" x="40" y="593" text-anchor="middle" font-size="9.5" font-weight="700" fill="#00CEC9">Home</text>
+    <text class="t" x="95" y="593" text-anchor="middle" font-size="9.5" fill="#A4A7C6">Tasks</text>
+    <text class="t" x="150" y="593" text-anchor="middle" font-size="9.5" fill="#A4A7C6">Attend</text>
+    <text class="t" x="205" y="593" text-anchor="middle" font-size="9.5" fill="#A4A7C6">GPA</text>
+    <text class="t" x="260" y="593" text-anchor="middle" font-size="9.5" fill="#A4A7C6">Focus</text>
+  </g>
+</svg>

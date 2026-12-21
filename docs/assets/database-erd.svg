@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="CampusPro SQLite Database Schema and SharedPreferences">
+  <defs>
+    <style>
+      .tHead { font-family: "Segoe UI", system-ui, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+      .tTag { font-family: "Segoe UI", system-ui, Arial, sans-serif; font-size: 10px; font-weight: 700; fill: #7CF5F2; letter-spacing: 0.7px; }
+      .col { font-family: Consolas, ui-monospace, monospace; font-size: 12px; fill: #E8EAF6; }
+      .type { font-family: Consolas, ui-monospace, monospace; font-size: 11px; fill: #A4A7C6; text-anchor: end; }
+      .pk { fill: #00CEC9; font-weight: 700; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="320" rx="16" fill="#0F1020"/>
+  <text x="30" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#A4A7C6" letter-spacing="1">SQLITE: campus.db (VERSION 1)  &#8226;  SHAREDPREFERENCES</text>
+
+  <!-- Table 1: tasks -->
+  <g transform="translate(24, 52)">
+    <rect width="234" height="242" rx="12" fill="#1B1D36" stroke="#6C5CE7" stroke-width="1.6"/>
+    <path d="M 12 0 H 222 A 12 12 0 0 1 234 12 V 38 H 0 V 12 A 12 12 0 0 1 12 0 Z" fill="#6C5CE7" fill-opacity="0.34"/>
+    <text class="tHead" x="16" y="24">tasks</text>
+    <text class="tTag" x="218" y="23" text-anchor="end">TABLE</text>
+    <text class="col pk" x="16" y="64">id (PK)</text><text class="type" x="218" y="64">INTEGER</text>
+    <line x1="14" y1="74" x2="220" y2="74" stroke="#2C2E4A"/>
+    <text class="col" x="16" y="94">title</text><text class="type" x="218" y="94">TEXT</text>
+    <text class="col" x="16" y="120">subject</text><text class="type" x="218" y="120">TEXT</text>
+    <text class="col" x="16" y="146">due_date</text><text class="type" x="218" y="146">TEXT</text>
+    <text class="col" x="16" y="172">priority</text><text class="type" x="218" y="172">TEXT</text>
+    <text class="col" x="16" y="198">notes</text><text class="type" x="218" y="198">TEXT</text>
+    <text class="col" x="16" y="224">is_done</text><text class="type" x="218" y="224">INTEGER</text>
+  </g>
+
+  <!-- Table 2: subjects -->
+  <g transform="translate(274, 52)">
+    <rect width="214" height="174" rx="12" fill="#1B1D36" stroke="#00CEC9" stroke-width="1.6"/>
+    <path d="M 12 0 H 202 A 12 12 0 0 1 214 12 V 38 H 0 V 12 A 12 12 0 0 1 12 0 Z" fill="#00CEC9" fill-opacity="0.22"/>
+    <text class="tHead" x="16" y="24">subjects</text>
+    <text class="tTag" x="198" y="23" text-anchor="end">TABLE</text>
+    <text class="col pk" x="16" y="64">id (PK)</text><text class="type" x="198" y="64">INTEGER</text>
+    <line x1="14" y1="74" x2="200" y2="74" stroke="#2C2E4A"/>
+    <text class="col" x="16" y="96">name</text><text class="type" x="198" y="96">TEXT</text>
+    <text class="col" x="16" y="124">present</text><text class="type" x="198" y="124">INTEGER</text>
+    <text class="col" x="16" y="152">absent</text><text class="type" x="198" y="152">INTEGER</text>
+  </g>
+
+  <!-- Table 3: courses -->
+  <g transform="translate(504, 52)">
+    <rect width="214" height="174" rx="12" fill="#1B1D36" stroke="#6C5CE7" stroke-width="1.6"/>
+    <path d="M 12 0 H 202 A 12 12 0 0 1 214 12 V 38 H 0 V 12 A 12 12 0 0 1 12 0 Z" fill="#6C5CE7" fill-opacity="0.34"/>
+    <text class="tHead" x="16" y="24">courses</text>
+    <text class="tTag" x="198" y="23" text-anchor="end">TABLE</text>
+    <text class="col pk" x="16" y="64">id (PK)</text><text class="type" x="198" y="64">INTEGER</text>
+    <line x1="14" y1="74" x2="200" y2="74" stroke="#2C2E4A"/>
+    <text class="col" x="16" y="96">name</text><text class="type" x="198" y="96">TEXT</text>
+    <text class="col" x="16" y="124">credits</text><text class="type" x="198" y="124">INTEGER</text>
+    <text class="col" x="16" y="152">grade</text><text class="type" x="198" y="152">TEXT</text>
+  </g>
+
+  <!-- Table 4: sessions -->
+  <g transform="translate(734, 52)">
+    <rect width="210" height="150" rx="12" fill="#1B1D36" stroke="#00CEC9" stroke-width="1.6"/>
+    <path d="M 12 0 H 198 A 12 12 0 0 1 210 12 V 38 H 0 V 12 A 12 12 0 0 1 12 0 Z" fill="#00CEC9" fill-opacity="0.22"/>
+    <text class="tHead" x="16" y="24">sessions</text>
+    <text class="tTag" x="194" y="23" text-anchor="end">TABLE</text>
+    <text class="col pk" x="16" y="64">id (PK)</text><text class="type" x="194" y="64">INTEGER</text>
+    <line x1="14" y1="74" x2="196" y2="74" stroke="#2C2E4A"/>
+    <text class="col" x="16" y="96">date</text><text class="type" x="194" y="96">TEXT</text>
+    <text class="col" x="16" y="124">minutes</text><text class="type" x="194" y="124">INTEGER</text>
+  </g>
+
+  <!-- SharedPreferences card -->
+  <g transform="translate(960, 52)">
+    <rect width="216" height="242" rx="12" fill="#15232E" stroke="#00CEC9" stroke-width="1.6" stroke-dasharray="6 4"/>
+    <path d="M 12 0 H 204 A 12 12 0 0 1 216 12 V 38 H 0 V 12 A 12 12 0 0 1 12 0 Z" fill="#00CEC9" fill-opacity="0.2"/>
+    <text class="tHead" x="16" y="24">SharedPrefs</text>
+    <text class="tTag" x="200" y="23" text-anchor="end">KEY-VAL</text>
+
+    <text class="col pk" x="16" y="66">"gpa"</text>
+    <text class="col" x="24" y="92">cgpa</text><text class="type" x="200" y="92">String</text>
+    <text class="col" x="24" y="116">credits</text><text class="type" x="200" y="116">String</text>
+
+    <line x1="14" y1="136" x2="202" y2="136" stroke="#2C2E4A"/>
+
+    <text class="col pk" x="16" y="164">"focus"</text>
+    <text class="col" x="24" y="190">end</text><text class="type" x="200" y="190">Long</text>
+    <text class="col" x="24" y="214">minutes</text><text class="type" x="200" y="214">Int</text>
+  </g>
+
+  <!-- Animated Query Hint Strip -->
+  <g transform="translate(274, 242)">
+    <rect width="670" height="52" rx="10" fill="#1B1D36" stroke="#2C2E4A"/>
+    <circle cx="24" cy="26" r="5" fill="#00CEC9">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="42" y="22" font-family="Consolas, ui-monospace, monospace" font-size="11.5" fill="#7CF5F2">SELECT TOTAL(minutes) FROM sessions WHERE date = ?</text>
+    <text x="42" y="40" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#A4A7C6">Parameterized (?) queries &#8226; Auto-closed Cursors via Kotlin .use { } &#8226; id == 0L inserts, else updates</text>
+  </g>
+</svg>

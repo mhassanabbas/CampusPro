@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 620" width="300" height="620" role="img" aria-label="AttendanceActivity UI Preview">
+  <defs>
+    <clipPath id="scr"><rect x="12" y="12" width="276" height="596" rx="28"/></clipPath>
+    <style>.t { font-family: "Segoe UI", system-ui, Arial, sans-serif; }</style>
+  </defs>
+  <rect x="4" y="4" width="292" height="612" rx="34" fill="#080912" stroke="#393C60" stroke-width="2"/>
+  <g clip-path="url(#scr)">
+    <rect x="12" y="12" width="276" height="596" fill="#0F1020"/>
+    <text class="t" x="30" y="34" font-size="10" font-weight="600" fill="#A4A7C6">12:05</text>
+    <rect x="120" y="20" width="60" height="14" rx="7" fill="#080912"/>
+
+    <text class="t" x="26" y="72" font-size="22" font-weight="700" fill="#FFFFFF">Attendance</text>
+
+    <!-- + Add subject -->
+    <rect x="24" y="90" width="252" height="40" rx="10" fill="#6C5CE7"/>
+    <text class="t" x="150" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">+  ADD SUBJECT</text>
+
+    <!-- Subject 1: Safe (80% = 8/10) -->
+    <rect x="24" y="148" width="252" height="142" rx="14" fill="#1B1D36"/>
+    <text class="t" x="38" y="176" font-size="14" font-weight="700" fill="#FFFFFF">Databases   80%</text>
+    <rect x="38" y="188" width="224" height="6" rx="3" fill="#2C2E4A"/>
+    <rect x="38" y="188" width="0" height="6" rx="3" fill="#00CEC9">
+      <animate attributeName="width" values="0;179;179;0" keyTimes="0;0.24;0.84;1" dur="4.2s" repeatCount="indefinite"/>
+    </rect>
+    <text class="t" x="38" y="210" font-size="10.5" fill="#A4A7C6">Present 8  &#8226;  Absent 2</text>
+    <text class="t" x="38" y="226" font-size="10.5" font-weight="700" fill="#00CEC9">Safe: you can miss 0 more</text>
+    <rect x="38" y="242" width="108" height="34" rx="9" fill="#6C5CE7"/>
+    <text class="t" x="92" y="263" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">PRESENT</text>
+    <rect x="154" y="242" width="108" height="34" rx="9" fill="#FF6B6B"/>
+    <text class="t" x="208" y="263" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">ABSENT</text>
+
+    <!-- Subject 2: Warning (60% = 3/5) -->
+    <rect x="24" y="306" width="252" height="142" rx="14" fill="#1B1D36"/>
+    <text class="t" x="38" y="334" font-size="14" font-weight="700" fill="#FFFFFF">Operating Sys   60%</text>
+    <rect x="38" y="346" width="224" height="6" rx="3" fill="#2C2E4A"/>
+    <rect x="38" y="346" width="0" height="6" rx="3" fill="#FF6B6B">
+      <animate attributeName="width" values="0;134;134;0" keyTimes="0;0.24;0.84;1" dur="4.2s" repeatCount="indefinite"/>
+    </rect>
+    <text class="t" x="38" y="368" font-size="10.5" fill="#A4A7C6">Present 3  &#8226;  Absent 2</text>
+    <text class="t" x="38" y="384" font-size="10.5" font-weight="700" fill="#FF6B6B">Warning: attend the next 3</text>
+    <rect x="38" y="400" width="108" height="34" rx="9" fill="#6C5CE7"/>
+    <text class="t" x="92" y="421" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">PRESENT</text>
+    <rect x="154" y="400" width="108" height="34" rx="9" fill="#FF6B6B"/>
+    <text class="t" x="208" y="421" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">ABSENT</text>
+
+    <text class="t" x="26" y="472" font-size="10" fill="#A4A7C6">Hold a card to delete it.</text>
+
+    <!-- Bottom Bar (Attend active) -->
+    <rect x="12" y="570" width="276" height="38" fill="#1B1D36"/>
+    <text class="t" x="40" y="593" text-anchor="middle" font-size="9.5" fill="#A4A7C6">Home</text>
+    <text class="t" x="95" y="593" text-anchor="middle" font-size="9.5" fill="#A4A7C6">Tasks</text>
+    <text class="t" x="150" y="593" text-anchor="middle" font-size="9.5" font-weight="700" fill="#00CEC9">Attend</text>
+    <text class="t" x="205" y="593" text-anchor="middle" font-size="9.5" fill="#A4A7C6">GPA</text>
+    <text class="t" x="260" y="593" text-anchor="middle" font-size="9.5" fill="#A4A7C6">Focus</text>
+  </g>
+</svg>

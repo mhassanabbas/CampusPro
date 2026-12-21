@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-label="CampusPro System Architecture and Data Flow">
+  <defs>
+    <style>
+      .layerTitle { font-family: "Segoe UI", system-ui, Arial, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1.1px; }
+      .nodeTitle { font-family: "Segoe UI", system-ui, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+      .nodeSub { font-family: "Segoe UI", system-ui, Arial, sans-serif; font-size: 11px; fill: #A4A7C6; }
+      .flowLine { fill: none; stroke-width: 2; stroke-dasharray: 6 5; opacity: 0.7; }
+    </style>
+    <marker id="arrP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6C5CE7"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00CEC9"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="460" rx="16" fill="#0F1020"/>
+
+  <!-- Top Band: UI Layer -->
+  <rect x="24" y="20" width="1152" height="122" rx="12" fill="#15172E" stroke="#6C5CE7" stroke-opacity="0.45"/>
+  <text class="layerTitle" x="44" y="44" fill="#9D91F2">UI LAYER &#8212; 7 ACTIVITIES (EXTENDING BaseActivity)</text>
+
+  <!-- 7 Activity Boxes -->
+  <g transform="translate(42, 60)" text-anchor="middle">
+    <rect width="152" height="64" rx="10" fill="#1B1D36" stroke="#00CEC9" stroke-width="1.5"/>
+    <text class="nodeTitle" x="76" y="29">DashboardActivity</text>
+    <text class="nodeSub" x="76" y="48">Tab 0 &#8226; Home + About</text>
+  </g>
+  <g transform="translate(204, 60)" text-anchor="middle">
+    <rect width="144" height="64" rx="10" fill="#1B1D36" stroke="#2C2E4A"/>
+    <text class="nodeTitle" x="72" y="29">TasksActivity</text>
+    <text class="nodeSub" x="72" y="48">Tab 1 &#8226; Search/Filter</text>
+  </g>
+  <g transform="translate(358, 60)" text-anchor="middle">
+    <rect width="150" height="64" rx="10" fill="#1B1D36" stroke="#2C2E4A"/>
+    <text class="nodeTitle" x="75" y="29">TaskFormActivity</text>
+    <text class="nodeSub" x="75" y="48">Add / Edit Form</text>
+  </g>
+  <g transform="translate(518, 60)" text-anchor="middle">
+    <rect width="152" height="64" rx="10" fill="#1B1D36" stroke="#2C2E4A"/>
+    <text class="nodeTitle" x="76" y="29">TaskDetailActivity</text>
+    <text class="nodeSub" x="76" y="48">Toggle / Share / Del</text>
+  </g>
+  <g transform="translate(680, 60)" text-anchor="middle">
+    <rect width="158" height="64" rx="10" fill="#1B1D36" stroke="#2C2E4A"/>
+    <text class="nodeTitle" x="79" y="29">AttendanceActivity</text>
+    <text class="nodeSub" x="79" y="48">Tab 2 &#8226; 75% Rule</text>
+  </g>
+  <g transform="translate(848, 60)" text-anchor="middle">
+    <rect width="146" height="64" rx="10" fill="#1B1D36" stroke="#2C2E4A"/>
+    <text class="nodeTitle" x="73" y="29">GpaActivity</text>
+    <text class="nodeSub" x="73" y="48">Tab 3 &#8226; GPA / CGPA</text>
+  </g>
+  <g transform="translate(1004, 60)" text-anchor="middle">
+    <rect width="154" height="64" rx="10" fill="#1B1D36" stroke="#6C5CE7" stroke-width="1.5"/>
+    <text class="nodeTitle" x="77" y="29">FocusActivity</text>
+    <text class="nodeSub" x="77" y="48">Tab 4 &#8226; Pomodoro</text>
+  </g>
+
+  <!-- Middle Band: Shared Core -->
+  <rect x="24" y="176" width="1152" height="118" rx="12" fill="#131F2C" stroke="#00CEC9" stroke-opacity="0.45"/>
+  <text class="layerTitle" x="44" y="200" fill="#6CF0EC">SHARED CORE &#8212; UI HELPERS, CUSTOM CANVAS, BUSINESS RULES &amp; MODELS</text>
+
+  <g transform="translate(46, 214)" text-anchor="middle">
+    <rect width="268" height="64" rx="10" fill="#1B1D36" stroke="#6C5CE7" stroke-width="1.6"/>
+    <text class="nodeTitle" x="134" y="28">BaseActivity.kt</text>
+    <text class="nodeSub" x="134" y="47">Theme &#8226; Bottom Bar &#8226; Builders &#8226; db</text>
+  </g>
+  <g transform="translate(338, 214)" text-anchor="middle">
+    <rect width="248" height="64" rx="10" fill="#1B1D36" stroke="#00CEC9" stroke-width="1.6"/>
+    <text class="nodeTitle" x="124" y="28">Charts.kt</text>
+    <text class="nodeSub" x="124" y="47">RingView &#8226; BarView (Canvas)</text>
+  </g>
+  <g transform="translate(610, 214)" text-anchor="middle">
+    <rect width="286" height="64" rx="10" fill="#1B1D36" stroke="#00CEC9" stroke-width="1.6"/>
+    <text class="nodeTitle" x="143" y="28">Rules.kt (Pure Kotlin)</text>
+    <text class="nodeSub" x="143" y="47">UTC Dates &#8226; Filter &#8226; 75% &#8226; GPA/CGPA</text>
+  </g>
+  <g transform="translate(920, 214)" text-anchor="middle">
+    <rect width="234" height="64" rx="10" fill="#1B1D36" stroke="#A4A7C6" stroke-width="1.3"/>
+    <text class="nodeTitle" x="117" y="28">Models.kt</text>
+    <text class="nodeSub" x="117" y="47">Task &#8226; Subject &#8226; Course</text>
+  </g>
+
+  <!-- Bottom Band: Local Persistence -->
+  <rect x="24" y="328" width="1152" height="112" rx="12" fill="#15172E" stroke="#A4A7C6" stroke-opacity="0.35"/>
+  <text class="layerTitle" x="44" y="352" fill="#C8CAE6">LOCAL PERSISTENCE LAYER &#8212; 100% OFFLINE STORAGE</text>
+
+  <g transform="translate(46, 364)" text-anchor="middle">
+    <rect width="290" height="60" rx="10" fill="#1B1D36" stroke="#6C5CE7" stroke-width="1.6"/>
+    <text class="nodeTitle" x="145" y="26">Database.kt (SQLiteOpenHelper v1)</text>
+    <text class="nodeSub" x="145" y="45">read() &#8226; save() &#8226; delete() &#8226; minutesOn()</text>
+  </g>
+
+  <g transform="translate(384, 364)" text-anchor="middle">
+    <rect width="420" height="60" rx="10" fill="#6C5CE7" fill-opacity="0.22" stroke="#6C5CE7" stroke-width="1.8"/>
+    <text class="nodeTitle" x="210" y="26">SQLite: campus.db</text>
+    <text class="nodeSub" x="210" y="45" fill="#E3DFFF">tasks  &#8226;  subjects  &#8226;  courses  &#8226;  sessions</text>
+  </g>
+
+  <g transform="translate(852, 364)" text-anchor="middle">
+    <rect width="302" height="60" rx="10" fill="#00CEC9" fill-opacity="0.16" stroke="#00CEC9" stroke-width="1.8"/>
+    <text class="nodeTitle" x="151" y="26">SharedPreferences</text>
+    <text class="nodeSub" x="151" y="45" fill="#BEF7F5">"gpa" (cgpa, credits) &#8226; "focus" (end, minutes)</text>
+  </g>
+
+  <!-- Animated Connector Paths -->
+  <path id="p1" class="flowLine" d="M 180 124 L 180 210" stroke="#6C5CE7" marker-end="url(#arrP)"/>
+  <path id="p2" class="flowLine" d="M 462 124 L 462 210" stroke="#00CEC9" marker-end="url(#arrT)"/>
+  <path id="p3" class="flowLine" d="M 753 124 L 753 210" stroke="#00CEC9" marker-end="url(#arrT)"/>
+  <path id="p4" class="flowLine" d="M 1081 124 C 1081 170 1003 175 1003 360" stroke="#00CEC9" marker-end="url(#arrT)"/>
+  <path id="p5" class="flowLine" d="M 190 278 L 190 360" stroke="#6C5CE7" marker-end="url(#arrP)"/>
+  <path id="p6" class="flowLine" d="M 336 394 L 380 394" stroke="#6C5CE7" marker-end="url(#arrP)"/>
+  <path id="p7" class="flowLine" d="M 1037 278 L 310 362" stroke="#A4A7C6" opacity="0.45"/>
+
+  <!-- Flowing Glowing Dots -->
+  <circle r="4.5" fill="#9D91F2">
+    <animateMotion dur="2.1s" repeatCount="indefinite" path="M 180 124 L 180 210"/>
+  </circle>
+  <circle r="4.5" fill="#00CEC9">
+    <animateMotion dur="2.4s" begin="0.4s" repeatCount="indefinite" path="M 462 124 L 462 210"/>
+  </circle>
+  <circle r="4.5" fill="#00CEC9">
+    <animateMotion dur="2.2s" begin="0.8s" repeatCount="indefinite" path="M 753 124 L 753 210"/>
+  </circle>
+  <circle r="4.5" fill="#00CEC9">
+    <animateMotion dur="3.4s" begin="0.2s" repeatCount="indefinite" path="M 1081 124 C 1081 170 1003 175 1003 360"/>
+  </circle>
+  <circle r="4.5" fill="#9D91F2">
+    <animateMotion dur="2.3s" begin="0.6s" repeatCount="indefinite" path="M 190 278 L 190 360"/>
+  </circle>
+  <circle r="4.5" fill="#00CEC9">
+    <animateMotion dur="1.4s" repeatCount="indefinite" path="M 336 394 L 380 394"/>
+  </circle>
+</svg>

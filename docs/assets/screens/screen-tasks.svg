@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 620" width="300" height="620" role="img" aria-label="TasksActivity UI Preview">
+  <defs>
+    <clipPath id="scr"><rect x="12" y="12" width="276" height="596" rx="28"/></clipPath>
+    <style>.t { font-family: "Segoe UI", system-ui, Arial, sans-serif; }</style>
+  </defs>
+  <rect x="4" y="4" width="292" height="612" rx="34" fill="#080912" stroke="#393C60" stroke-width="2"/>
+  <g clip-path="url(#scr)">
+    <rect x="12" y="12" width="276" height="596" fill="#0F1020"/>
+    <text class="t" x="30" y="34" font-size="10" font-weight="600" fill="#A4A7C6">12:05</text>
+    <rect x="120" y="20" width="60" height="14" rx="7" fill="#080912"/>
+
+    <text class="t" x="26" y="72" font-size="22" font-weight="700" fill="#FFFFFF">My Tasks</text>
+
+    <!-- + New task button -->
+    <rect x="24" y="90" width="252" height="40" rx="10" fill="#6C5CE7"/>
+    <text class="t" x="150" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">+  NEW TASK</text>
+
+    <!-- Search input -->
+    <line x1="24" y1="172" x2="276" y2="172" stroke="#6C5CE7" stroke-width="1.5"/>
+    <text class="t" x="26" y="164" font-size="12" fill="#A4A7C6">Search title or subject</text>
+
+    <!-- Animated active filter chip row -->
+    <g transform="translate(24, 188)">
+      <rect x="0" y="0" width="60" height="32" rx="9" fill="#1B1D36"/>
+      <rect x="64" y="0" width="60" height="32" rx="9" fill="#1B1D36"/>
+      <rect x="128" y="0" width="60" height="32" rx="9" fill="#1B1D36"/>
+      <rect x="192" y="0" width="60" height="32" rx="9" fill="#1B1D36"/>
+      <!-- Sliding TEAL active chip indicator -->
+      <rect x="0" y="0" width="60" height="32" rx="9" fill="#00CEC9">
+        <animate attributeName="x" values="0;0;64;64;128;128;192;192;0" keyTimes="0;0.2;0.25;0.45;0.5;0.7;0.75;0.95;1" dur="8s" repeatCount="indefinite"/>
+      </rect>
+      <text class="t" x="30" y="20" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">All</text>
+      <text class="t" x="94" y="20" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Pending</text>
+      <text class="t" x="158" y="20" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Done</text>
+      <text class="t" x="222" y="20" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Overdue</text>
+    </g>
+
+    <!-- Task cards -->
+    <rect x="24" y="238" width="252" height="72" rx="14" fill="#1B1D36"/>
+    <text class="t" x="38" y="261" font-size="13.5" font-weight="700" fill="#FFFFFF">OS Lab Report</text>
+    <text class="t" x="38" y="279" font-size="10.5" fill="#A4A7C6">Operating Systems  &#8226;  High priority</text>
+    <text class="t" x="38" y="297" font-size="10.5" font-weight="700" fill="#FF6B6B">Overdue by 1 day(s)</text>
+
+    <rect x="24" y="322" width="252" height="72" rx="14" fill="#1B1D36"/>
+    <text class="t" x="38" y="345" font-size="13.5" font-weight="700" fill="#FFFFFF">DBMS Quiz Prep</text>
+    <text class="t" x="38" y="363" font-size="10.5" fill="#A4A7C6">Databases  &#8226;  Medium priority</text>
+    <text class="t" x="38" y="381" font-size="10.5" font-weight="700" fill="#A4A7C6">Due tomorrow</text>
+
+    <rect x="24" y="406" width="252" height="72" rx="14" fill="#1B1D36"/>
+    <text class="t" x="38" y="429" font-size="13.5" font-weight="700" fill="#FFFFFF">DSA Assignment 2</text>
+    <text class="t" x="38" y="447" font-size="10.5" fill="#A4A7C6">Data Structures  &#8226;  Low priority</text>
+    <text class="t" x="38" y="465" font-size="10.5" font-weight="700" fill="#00CEC9">Completed</text>
+
+    <!-- Bottom Bar (Tasks active) -->
+    <rect x="12" y="570" width="276" height="38" fill="#1B1D36"/>
+    <text class="t" x="40" y="593" text-anchor="middle" font-size="9.5" fill="#A4A7C6">Home</text>
+    <text class="t" x="95" y="593" text-anchor="middle" font-size="9.5" font-weight="700" fill="#00CEC9">Tasks</text>
+    <text class="t" x="150" y="593" text-anchor="middle" font-size="9.5" fill="#A4A7C6">Attend</text>
+    <text class="t" x="205" y="593" text-anchor="middle" font-size="9.5" fill="#A4A7C6">GPA</text>
+    <text class="t" x="260" y="593" text-anchor="middle" font-size="9.5" fill="#A4A7C6">Focus</text>
+  </g>
+</svg>

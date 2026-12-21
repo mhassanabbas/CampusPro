@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 620" width="300" height="620" role="img" aria-label="GpaActivity UI Preview">
+  <defs>
+    <clipPath id="scr"><rect x="12" y="12" width="276" height="596" rx="28"/></clipPath>
+    <style>.t { font-family: "Segoe UI", system-ui, Arial, sans-serif; }</style>
+  </defs>
+  <rect x="4" y="4" width="292" height="612" rx="34" fill="#080912" stroke="#393C60" stroke-width="2"/>
+  <g clip-path="url(#scr)">
+    <rect x="12" y="12" width="276" height="596" fill="#0F1020"/>
+    <text class="t" x="30" y="34" font-size="10" font-weight="600" fill="#A4A7C6">12:05</text>
+    <rect x="120" y="20" width="60" height="14" rx="7" fill="#080912"/>
+
+    <text class="t" x="26" y="70" font-size="21" font-weight="700" fill="#FFFFFF">GPA Calculator</text>
+
+    <!-- Animated RingView (3.50 / 4.00 = 87.5%) -->
+    <g transform="translate(150, 128)">
+      <circle r="40" fill="none" stroke="#2C2E4A" stroke-width="9"/>
+      <!-- C = 2*pi*40 = 251.33; 87.5% -> dashoffset = 31.4 -->
+      <circle r="40" fill="none" stroke="#00CEC9" stroke-width="9" stroke-linecap="round"
+              stroke-dasharray="251.33" stroke-dashoffset="251.33" transform="rotate(-90)">
+        <animate attributeName="stroke-dashoffset" values="251.33;31.4;31.4;251.33" keyTimes="0;0.24;0.84;1" dur="4.4s" repeatCount="indefinite"/>
+      </circle>
+      <text class="t" x="0" y="5" text-anchor="middle" font-size="17" font-weight="800" fill="#FFFFFF">3.50</text>
+      <text class="t" x="0" y="18" text-anchor="middle" font-size="6.8" fill="#A4A7C6">semester GPA</text>
+    </g>
+
+    <!-- Course name input -->
+    <text class="t" x="26" y="196" font-size="11.5" fill="#A4A7C6">Course name</text>
+    <line x1="24" y1="204" x2="276" y2="204" stroke="#4D5174" stroke-width="1.3"/>
+
+    <!-- Spinners side by side -->
+    <rect x="24" y="216" width="122" height="32" rx="7" fill="#1B1D36" stroke="#2C2E4A"/>
+    <text class="t" x="34" y="236" font-size="10.5" fill="#FFFFFF">3 credits</text>
+    <polygon points="128,230 136,230 132,237" fill="#A4A7C6"/>
+
+    <rect x="154" y="216" width="122" height="32" rx="7" fill="#1B1D36" stroke="#2C2E4A"/>
+    <text class="t" x="164" y="236" font-size="10.5" fill="#FFFFFF">A</text>
+    <polygon points="258,230 266,230 262,237" fill="#A4A7C6"/>
+
+    <!-- Add course button -->
+    <rect x="24" y="258" width="252" height="34" rx="9" fill="#6C5CE7"/>
+    <text class="t" x="150" y="279" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">ADD COURSE</text>
+
+    <!-- Course cards -->
+    <rect x="24" y="304" width="252" height="44" rx="12" fill="#1B1D36"/>
+    <text class="t" x="36" y="322" font-size="11.5" font-weight="700" fill="#FFFFFF">Data Structures   A</text>
+    <text class="t" x="36" y="337" font-size="9" fill="#A4A7C6">3 credit hours  &#8226;  tap to remove</text>
+
+    <rect x="24" y="356" width="252" height="44" rx="12" fill="#1B1D36"/>
+    <text class="t" x="36" y="374" font-size="11.5" font-weight="700" fill="#FFFFFF">Databases   B</text>
+    <text class="t" x="36" y="389" font-size="9" fill="#A4A7C6">3 credit hours  &#8226;  tap to remove</text>
+
+    <!-- Expected CGPA section -->
+    <text class="t" x="26" y="424" font-size="13.5" font-weight="700" fill="#FFFFFF">Expected CGPA</text>
+    <text class="t" x="26" y="446" font-size="10.5" fill="#A4A7C6">Previous CGPA (0 to 4)</text>
+    <line x1="24" y1="454" x2="276" y2="454" stroke="#4D5174" stroke-width="1.2"/>
+    <text class="t" x="26" y="476" font-size="10.5" fill="#A4A7C6">Previous credit hours</text>
+    <line x1="24" y1="484" x2="276" y2="484" stroke="#4D5174" stroke-width="1.2"/>
+
+    <rect x="24" y="496" width="252" height="34" rx="9" fill="#00CEC9"/>
+    <text class="t" x="150" y="517" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">CALCULATE CGPA</text>
+
+    <text class="t" x="26" y="552" font-size="12" font-weight="700" fill="#00CEC9">Your CGPA will be 3.42</text>
+
+    <!-- Bottom Bar (GPA active) -->
+    <rect x="12" y="570" width="276" height="38" fill="#1B1D36"/>
+    <text class="t" x="40" y="593" text-anchor="middle" font-size="9.5" fill="#A4A7C6">Home</text>
+    <text class="t" x="95" y="593" text-anchor="middle" font-size="9.5" fill="#A4A7C6">Tasks</text>
+    <text class="t" x="150" y="593" text-anchor="middle" font-size="9.5" fill="#A4A7C6">Attend</text>
+    <text class="t" x="205" y="593" text-anchor="middle" font-size="9.5" font-weight="700" fill="#00CEC9">GPA</text>
+    <text class="t" x="260" y="593" text-anchor="middle" font-size="9.5" fill="#A4A7C6">Focus</text>
+  </g>
+</svg>

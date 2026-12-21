@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 620" width="300" height="620" role="img" aria-label="TaskDetailActivity UI Preview">
+  <defs>
+    <clipPath id="scr"><rect x="12" y="12" width="276" height="596" rx="28"/></clipPath>
+    <style>.t { font-family: "Segoe UI", system-ui, Arial, sans-serif; }</style>
+  </defs>
+  <rect x="4" y="4" width="292" height="612" rx="34" fill="#080912" stroke="#393C60" stroke-width="2"/>
+  <g clip-path="url(#scr)">
+    <rect x="12" y="12" width="276" height="596" fill="#0F1020"/>
+    <text class="t" x="30" y="34" font-size="10" font-weight="600" fill="#A4A7C6">12:05</text>
+    <rect x="120" y="20" width="60" height="14" rx="7" fill="#080912"/>
+
+    <text class="t" x="26" y="72" font-size="22" font-weight="700" fill="#FFFFFF">Task Details</text>
+
+    <!-- Detail Card -->
+    <rect x="24" y="92" width="252" height="164" rx="14" fill="#1B1D36"/>
+    <text class="t" x="40" y="124" font-size="18" font-weight="700" fill="#FFFFFF">DBMS Quiz Prep</text>
+    <text class="t" x="40" y="150" font-size="12" fill="#A4A7C6">Subject: Databases</text>
+    <text class="t" x="40" y="168" font-size="12" fill="#A4A7C6">Due: 2026-12-22</text>
+    <text class="t" x="40" y="186" font-size="12" fill="#A4A7C6">Priority: Medium</text>
+    <text class="t" x="40" y="212" font-size="12" font-weight="700" fill="#00CEC9">Due tomorrow</text>
+    <text class="t" x="40" y="236" font-size="11.5" fill="#FFFFFF">Revise normalization &amp; SQL joins.</text>
+
+    <!-- Action buttons matching TaskDetailActivity.kt -->
+    <rect x="24" y="274" width="252" height="42" rx="10" fill="#00CEC9"/>
+    <text class="t" x="150" y="299" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">MARK AS COMPLETED</text>
+
+    <rect x="24" y="328" width="252" height="42" rx="10" fill="#6C5CE7"/>
+    <text class="t" x="150" y="353" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">EDIT</text>
+
+    <rect x="24" y="382" width="252" height="42" rx="10" fill="#1B1D36" stroke="#2C2E4A"/>
+    <text class="t" x="150" y="407" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">SHARE WITH GROUP</text>
+
+    <rect x="24" y="436" width="252" height="42" rx="10" fill="#FF6B6B"/>
+    <text class="t" x="150" y="461" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">DELETE</text>
+
+    <text class="t" x="150" y="582" text-anchor="middle" font-size="8.5" fill="#5A5E7A">No bottom bar on detail screen (tab = -1)</text>
+  </g>
+</svg>

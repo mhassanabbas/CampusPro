@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" width="1200" height="120" role="img" aria-label="CampusPro Footer Banner">
+  <defs>
+    <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6C5CE7" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#00CEC9" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#6C5CE7" stop-opacity="0.75"/>
+    </linearGradient>
+    <linearGradient id="waveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1B1D36"/>
+      <stop offset="50%" stop-color="#29245A"/>
+      <stop offset="100%" stop-color="#1B1D36"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="120" rx="14" fill="#0F1020"/>
+
+  <!-- Back animated wave -->
+  <path fill="url(#waveGrad1)" opacity="0.45">
+    <animate attributeName="d" dur="8s" repeatCount="indefinite"
+      values="M0,44 C220,10 420,76 660,38 C890,4 1060,62 1200,34 L1200,120 L0,120 Z;
+              M0,34 C220,72 420,12 660,52 C890,74 1060,18 1200,48 L1200,120 L0,120 Z;
+              M0,44 C220,10 420,76 660,38 C890,4 1060,62 1200,34 L1200,120 L0,120 Z"/>
+  </path>
+
+  <!-- Front animated wave -->
+  <path fill="url(#waveGrad2)" opacity="0.92">
+    <animate attributeName="d" dur="6.5s" repeatCount="indefinite"
+      values="M0,58 C240,86 480,28 740,62 C960,88 1100,42 1200,56 L1200,120 L0,120 Z;
+              M0,62 C240,34 480,84 740,48 C960,32 1100,78 1200,58 L1200,120 L0,120 Z;
+              M0,58 C240,86 480,28 740,62 C960,88 1100,42 1200,56 L1200,120 L0,120 Z"/>
+  </path>
+
+  <text x="600" y="80" text-anchor="middle" font-family="Segoe UI, system-ui, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" letter-spacing="0.4">Built with pure Kotlin &#8226; CampusPro 2026</text>
+  <text x="600" y="101" text-anchor="middle" font-family="Segoe UI, system-ui, Arial, sans-serif" font-size="11.5" fill="#A4A7C6">Offline-first &#8226; SQLiteOpenHelper &#8226; Zero External Dependencies &#8226; com.hassan.campuspro</text>
+</svg>

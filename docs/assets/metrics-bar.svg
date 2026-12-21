@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 110" width="1200" height="110" role="img" aria-label="CampusPro Verified Metrics">
+  <defs>
+    <style>
+      .num { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; font-size: 30px; font-weight: 800; }
+      .lbl { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #A4A7C6; letter-spacing: 0.9px; }
+      .card { opacity: 0; animation: rise 0.7s ease-out forwards; }
+      .c1 { animation-delay: 0.05s; }
+      .c2 { animation-delay: 0.14s; }
+      .c3 { animation-delay: 0.23s; }
+      .c4 { animation-delay: 0.32s; }
+      .c5 { animation-delay: 0.41s; }
+      .c6 { animation-delay: 0.50s; }
+      @keyframes rise {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="110" rx="14" fill="#0F1020"/>
+
+  <!-- 6 KPI cards: width 184, gap 12, outer padding 18 -->
+  <g class="card c1" transform="translate(18, 14)">
+    <rect width="184" height="82" rx="12" fill="#1B1D36" stroke="#2C2E4A"/>
+    <rect x="0" y="0" width="184" height="3" rx="1.5" fill="#6C5CE7"/>
+    <text class="num" x="92" y="47" text-anchor="middle" fill="#FFFFFF">12</text>
+    <text class="lbl" x="92" y="68" text-anchor="middle">KOTLIN FILES</text>
+  </g>
+
+  <g class="card c2" transform="translate(214, 14)">
+    <rect width="184" height="82" rx="12" fill="#1B1D36" stroke="#2C2E4A"/>
+    <rect x="0" y="0" width="184" height="3" rx="1.5" fill="#00CEC9"/>
+    <text class="num" x="92" y="47" text-anchor="middle" fill="#00CEC9">7</text>
+    <text class="lbl" x="92" y="68" text-anchor="middle">SCREENS</text>
+  </g>
+
+  <g class="card c3" transform="translate(410, 14)">
+    <rect width="184" height="82" rx="12" fill="#1B1D36" stroke="#2C2E4A"/>
+    <rect x="0" y="0" width="184" height="3" rx="1.5" fill="#6C5CE7"/>
+    <text class="num" x="92" y="47" text-anchor="middle" fill="#FFFFFF">4</text>
+    <text class="lbl" x="92" y="68" text-anchor="middle">SQLITE TABLES</text>
+  </g>
+
+  <g class="card c4" transform="translate(606, 14)">
+    <rect width="184" height="82" rx="12" fill="#1B1D36" stroke="#2C2E4A"/>
+    <rect x="0" y="0" width="184" height="3" rx="1.5" fill="#00CEC9"/>
+    <text class="num" x="92" y="47" text-anchor="middle" fill="#00CEC9">0</text>
+    <text class="lbl" x="92" y="68" text-anchor="middle">EXTERNAL LIBS</text>
+  </g>
+
+  <g class="card c5" transform="translate(802, 14)">
+    <rect width="184" height="82" rx="12" fill="#1B1D36" stroke="#2C2E4A"/>
+    <rect x="0" y="0" width="184" height="3" rx="1.5" fill="#6C5CE7"/>
+    <text class="num" x="92" y="47" text-anchor="middle" fill="#FFFFFF">0.92 MB</text>
+    <text class="lbl" x="92" y="68" text-anchor="middle">DEBUG APK</text>
+  </g>
+
+  <g class="card c6" transform="translate(998, 14)">
+    <rect width="184" height="82" rx="12" fill="#1B1D36" stroke="#2C2E4A"/>
+    <rect x="0" y="0" width="184" height="3" rx="1.5" fill="#00CEC9"/>
+    <text class="num" x="92" y="47" text-anchor="middle" fill="#00CEC9">21&#8211;37</text>
+    <text class="lbl" x="92" y="68" text-anchor="middle">API SUPPORT</text>
+  </g>
+</svg>
