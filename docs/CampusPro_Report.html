@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusPro — Android Project Report</title>
+  <style>
+    :root {
+      --bg: #0F1020;
+      --card: #1B1D36;
+      --purple: #6C5CE7;
+      --purple-soft: #EFEBFD;
+      --teal: #00A8A3;
+      --teal-soft: #E6F8F7;
+      --red: #D94E4E;
+      --ink: #1B1D36;
+      --muted: #5A5E7A;
+      --border: #DCDFE8;
+      --surface: #F7F8FC;
+      --code-bg: #16182B;
+      --code-fg: #E8EAF6;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm 14mm;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      color: var(--ink);
+      background: #FFFFFF;
+      font-size: 10.5pt;
+      line-height: 1.5;
+    }
+
+    .cover {
+      min-height: 256mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(155deg, #0F1020 0%, #1B1D36 62%, #29245A 100%);
+      color: #FFFFFF;
+      padding: 28mm 22mm 22mm;
+      border-radius: 6px;
+      page-break-after: always;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(0, 206, 201, 0.16);
+      border: 1px solid #00CEC9;
+      color: #7CF5F2;
+      font-size: 9pt;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .cover-icon {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 18px;
+    }
+
+    .cover h1 {
+      font-size: 38pt;
+      line-height: 1.08;
+      margin: 14px 0 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .cover-subtitle {
+      font-size: 14pt;
+      color: #C7CAE3;
+      max-width: 480px;
+      margin: 0;
+    }
+
+    .cover-meta {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-top: 26px;
+    }
+
+    .cover-meta table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0;
+    }
+
+    .cover-meta td {
+      border: none;
+      padding: 6px 8px;
+      color: #FFFFFF;
+      font-size: 10.5pt;
+      vertical-align: top;
+    }
+
+    .cover-meta td.lbl {
+      width: 145px;
+      color: #A4A7C6;
+      font-weight: 600;
+    }
+
+    .cover-members {
+      margin-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 18px;
+    }
+
+    .cover-members h3 {
+      margin: 0 0 10px;
+      font-size: 10pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #7CF5F2;
+    }
+
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .member-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .member-card .m-num {
+      font-size: 8.5pt;
+      color: #00CEC9;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .member-card .m-name {
+      font-size: 10.5pt;
+      font-weight: 700;
+      margin: 4px 0 2px;
+      color: #FFFFFF;
+    }
+
+    .member-card .m-roll {
+      font-size: 8.8pt;
+      color: #C7CAE3;
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    .cover-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9pt;
+      color: #A4A7C6;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 12px;
+    }
+
+    main {
+      max-width: 100%;
+    }
+
+    h2 {
+      font-size: 16pt;
+      color: var(--ink);
+      border-left: 5px solid var(--purple);
+      padding-left: 11px;
+      margin: 24px 0 10px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h2 .sec-num {
+      color: var(--purple);
+      margin-right: 6px;
+    }
+
+    h3 {
+      font-size: 11.5pt;
+      color: var(--purple);
+      margin: 15px 0 6px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    p {
+      margin: 6px 0 9px;
+      text-align: left;
+    }
+
+    ul, ol {
+      margin: 5px 0 10px 20px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    .lead {
+      font-size: 10.8pt;
+      color: #2D304E;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 12px 0 16px;
+      break-inside: avoid;
+    }
+
+    .spec-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--purple);
+      border-radius: 6px;
+      padding: 9px 11px;
+    }
+
+    .spec-box.teal {
+      border-top-color: var(--teal);
+    }
+
+    .spec-box .k {
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .spec-box .v {
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 9.2pt;
+      break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--card);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: var(--surface);
+    }
+
+    code {
+      font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+      font-size: 8.7pt;
+      background: #EEF0F7;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: #2C2E4A;
+    }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 9px 11px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+      font-size: 8pt;
+      line-height: 1.42;
+      margin: 6px 0 10px;
+      break-inside: avoid;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .svg-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin: 12px 0 14px;
+      text-align: center;
+      break-inside: avoid;
+    }
+
+    .svg-wrap svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .caption {
+      font-size: 8.5pt;
+      color: var(--muted);
+      margin-top: 6px;
+      font-style: italic;
+    }
+
+    .screen-card {
+      display: grid;
+      grid-template-columns: 1fr 185px;
+      gap: 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 11px 0;
+      background: #FFFFFF;
+      break-inside: avoid;
+    }
+
+    .screen-card h3 {
+      margin-top: 0;
+    }
+
+    .shot-box {
+      border: 2px dashed #9DA2BE;
+      background: #F4F5FA;
+      border-radius: 10px;
+      min-height: 165px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+      color: #5A5E7A;
+      font-size: 8.3pt;
+    }
+
+    .shot-box .shot-tag {
+      font-size: 7.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      font-weight: 700;
+      color: var(--purple);
+      background: var(--purple-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .file-item {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 6px;
+      padding: 9px 12px;
+      margin: 9px 0;
+      background: #FFFFFF;
+      break-inside: avoid;
+    }
+
+    .file-item.xml {
+      border-left-color: #E17055;
+    }
+
+    .file-item.gradle {
+      border-left-color: var(--purple);
+    }
+
+    .file-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .file-head strong {
+      font-size: 10pt;
+      color: var(--ink);
+    }
+
+    .file-tag {
+      font-size: 7.8pt;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      white-space: nowrap;
+    }
+
+    .callout {
+      background: var(--teal-soft);
+      border-left: 4px solid var(--teal);
+      border-radius: 5px;
+      padding: 9px 12px;
+      margin: 10px 0;
+      font-size: 9.4pt;
+      break-inside: avoid;
+    }
+
+    .callout.warn {
+      background: #FFF6F4;
+      border-left-color: var(--red);
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    .chk {
+      font-family: Consolas, monospace;
+      color: var(--purple);
+      font-weight: 700;
+    }
+
+    .doc-footer {
+      margin-top: 24px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 8.5pt;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    @media print {
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .cover { min-height: 262mm; border-radius: 0; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== TITLE PAGE ==================== -->
+  <section class="cover">
+    <div>
+      <svg class="cover-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-label="CampusPro Icon">
+        <path fill="#6C5CE7" d="M24,2a22,22 0,1 0,0.1 0z"/>
+        <path fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M13,25 L21,33 L36,16"/>
+      </svg>
+      <div><span class="cover-badge">Android Kotlin Project Report</span></div>
+      <h1>CampusPro</h1>
+      <p class="cover-subtitle">
+        An offline-first Android student productivity suite featuring Task Management,
+        75%-Rule Attendance Tracking, GPA/CGPA Calculation, and a Pomodoro Focus Timer.
+      </p>
+
+      <div class="cover-meta">
+        <table>
+          <tr>
+            <td class="lbl">Package / App ID</td>
+            <td><code>com.hassan.campuspro</code></td>
+          </tr>
+          <tr>
+            <td class="lbl">Course</td>
+            <td>[Course Name]</td>
+          </tr>
+          <tr>
+            <td class="lbl">Instructor</td>
+            <td>[Sir Ka Naam]</td>
+          </tr>
+          <tr>
+            <td class="lbl">Submission Date</td>
+            <td>December 21, 2026</td>
+          </tr>
+          <tr>
+            <td class="lbl">Build Output</td>
+            <td>Debug APK &mdash; <code>0.92 MB</code> (<code>962,485</code> bytes)</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="cover-members">
+        <h3>Group Members</h3>
+        <div class="member-grid">
+          <div class="member-card">
+            <div class="m-num">MEMBER 01</div>
+            <div class="m-name">Makhdoom Hassan Abbas</div>
+            <div class="m-roll">1122/FOC/BSIT/F23</div>
+          </div>
+          <div class="member-card">
+            <div class="m-num">MEMBER 02</div>
+            <div class="m-name">Abdullah Ijaz</div>
+            <div class="m-roll">1112/FOC/BSIT/F23</div>
+          </div>
+          <div class="member-card">
+            <div class="m-num">MEMBER 03</div>
+            <div class="m-name">Sardar Fahad Ali</div>
+            <div class="m-roll">1165/FOC/BSIT/F23</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      <span>CampusPro &bull; Android Studio / Gradle 9.6.0 &bull; AGP 9.4.1</span>
+      <span>100% Offline &bull; Zero External Dependencies</span>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main>
+
+    <!-- 1. OVERVIEW -->
+    <h2><span class="sec-num">1.</span> Project Overview &amp; Build Specifications</h2>
+    <p class="lead">
+      <strong>CampusPro</strong> is a lightweight, offline-first Android application built in Kotlin that consolidates
+      everyday university student tracking into a single dark-themed app. It uses pure programmatic UI constructed
+      via a shared <code>BaseActivity</code>, custom <code>Canvas</code> data visualizations (<code>RingView</code> and
+      <code>BarView</code>), and local persistence with <code>SQLiteOpenHelper</code> and <code>SharedPreferences</code>.
+    </p>
+
+    <h3>Problem Statement</h3>
+    <p>
+      University students typically juggle assignment deadlines, class attendance thresholds (often a strict 75%
+      minimum), semester GPA / cumulative CGPA projections, and daily study sessions across separate notebooks,
+      spreadsheets, or ad-heavy cloud apps that require constant internet access. This fragmentation leads to missed
+      deadlines, unexpected attendance warnings, and inaccurate GPA planning.
+    </p>
+
+    <h3>Objectives</h3>
+    <ul>
+      <li>Provide a single offline Android app requiring no login, server, or internet connection.</li>
+      <li>Track tasks with priorities, due dates, live search, status filters, completion toggles, and group sharing.</li>
+      <li>Calculate exact 75%-rule attendance advice (safe misses or required consecutive classes) without floating-point errors.</li>
+      <li>Compute weighted semester GPA and projected CGPA with persistent previous academic records.</li>
+      <li>Deliver a distraction-free Pomodoro focus timer that stays accurate across screen switches and rotations, logging daily totals into a 7-day bar chart.</li>
+      <li>Keep the codebase minimal, readable, and dependency-free for fast compilation and a sub-1 MB APK footprint.</li>
+    </ul>
+
+    <h3>Build &amp; Environment Specifications</h3>
+    <div class="spec-grid">
+      <div class="spec-box"><div class="k">AGP / Kotlin</div><div class="v">9.4.1 / Built-in</div></div>
+      <div class="spec-box teal"><div class="k">Gradle Wrapper</div><div class="v">9.6.0-bin</div></div>
+      <div class="spec-box"><div class="k">compileSdk</div><div class="v">37 (android-37.0)</div></div>
+      <div class="spec-box teal"><div class="k">targetSdk / minSdk</div><div class="v">34 / 21</div></div>
+      <div class="spec-box"><div class="k">Java Bytecode</div><div class="v">JDK 17 Target</div></div>
+      <div class="spec-box teal"><div class="k">External Libs</div><div class="v">0 (Framework only)</div></div>
+      <div class="spec-box"><div class="k">Source Files</div><div class="v">12 .kt, 4 .xml, 3 .gradle</div></div>
+      <div class="spec-box teal"><div class="k">Debug APK Size</div><div class="v">0.92 MB (962,485 B)</div></div>
+    </div>
+
+    <div class="callout">
+      <strong>APK Size Note:</strong> Before adding the About / Team dialog on <code>DashboardActivity</code>, the initial debug APK measured
+      <code>0.88 MB</code> (<code>924,861</code> bytes). After adding the dialog and rebuilding cleanly, the final verified
+      <code>app-debug.apk</code> is <strong><code>0.92 MB</code> (<code>962,485</code> bytes)</strong>.
+    </div>
+
+    <!-- 2. ARCHITECTURE -->
+    <h2><span class="sec-num">2.</span> System Architecture &amp; Data Flow</h2>
+    <p>
+      All 7 Activities extend <code>BaseActivity</code>, which centralizes dark theme colors, reusable view builders,
+      bottom navigation, and the <code>Database</code> lifecycle. Pure business rules live in <code>Rules.kt</code>
+      (zero Android imports). Local data is stored in SQLite (<code>campus.db</code>) for relational records and
+      <code>SharedPreferences</code> for lightweight key-value state.
+    </p>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 820 430" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#6C5CE7"/>
+          </marker>
+          <marker id="arrT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#00A8A3"/>
+          </marker>
+        </defs>
+
+        <!-- Layer Backgrounds -->
+        <rect x="10" y="10" width="800" height="150" rx="10" fill="#F0EFFE" stroke="#C9C3F7"/>
+        <text x="24" y="30" font-size="11" font-weight="700" fill="#4F40C9">PRESENTATION LAYER — 7 ACTIVITIES (ALL EXTEND BaseActivity)</text>
+
+        <rect x="10" y="176" width="800" height="106" rx="10" fill="#EEF8F7" stroke="#A6DFDC"/>
+        <text x="24" y="196" font-size="11" font-weight="700" fill="#007E7A">SHARED UI, VISUALIZATION &amp; BUSINESS LOGIC</text>
+
+        <rect x="10" y="298" width="800" height="122" rx="10" fill="#F4F5F9" stroke="#CFD4E3"/>
+        <text x="24" y="318" font-size="11" font-weight="700" fill="#2C2E4A">DATA &amp; LOCAL PERSISTENCE LAYER (OFFLINE)</text>
+
+        <!-- 7 Activities -->
+        <g font-size="10.2" text-anchor="middle">
+          <rect x="24" y="45" width="122" height="50" rx="7" fill="#1B1D36"/>
+          <text x="85" y="67" fill="#FFFFFF" font-weight="700">DashboardActivity</text>
+          <text x="85" y="83" fill="#00CEC9" font-size="8.6">Tab 0 • Launcher + About</text>
+
+          <rect x="160" y="45" width="106" height="50" rx="7" fill="#1B1D36"/>
+          <text x="213" y="67" fill="#FFFFFF" font-weight="700">TasksActivity</text>
+          <text x="213" y="83" fill="#A4A7C6" font-size="8.6">Tab 1 • Search/Filter</text>
+
+          <rect x="280" y="45" width="112" height="50" rx="7" fill="#1B1D36"/>
+          <text x="336" y="67" fill="#FFFFFF" font-weight="700">TaskFormActivity</text>
+          <text x="336" y="83" fill="#A4A7C6" font-size="8.6">Add / Edit Form</text>
+
+          <rect x="406" y="45" width="116" height="50" rx="7" fill="#1B1D36"/>
+          <text x="464" y="67" fill="#FFFFFF" font-weight="700">TaskDetailActivity</text>
+          <text x="464" y="83" fill="#A4A7C6" font-size="8.6">Toggle / Share / Del</text>
+
+          <rect x="536" y="45" width="120" height="50" rx="7" fill="#1B1D36"/>
+          <text x="596" y="67" fill="#FFFFFF" font-weight="700">AttendanceActivity</text>
+          <text x="596" y="83" fill="#A4A7C6" font-size="8.6">Tab 2 • 75% Rule</text>
+
+          <rect x="670" y="45" width="124" height="50" rx="7" fill="#1B1D36"/>
+          <text x="732" y="67" fill="#FFFFFF" font-weight="700">GpaActivity</text>
+          <text x="732" y="83" fill="#A4A7C6" font-size="8.6">Tab 3 • GPA / CGPA</text>
+
+          <rect x="342" y="108" width="136" height="40" rx="7" fill="#6C5CE7"/>
+          <text x="410" y="126" fill="#FFFFFF" font-weight="700">FocusActivity</text>
+          <text x="410" y="140" fill="#EAE6FF" font-size="8.6">Tab 4 • Pomodoro Timer</text>
+        </g>
+
+        <!-- Navigation arrows among Task screens -->
+        <line x1="266" y1="70" x2="278" y2="70" stroke="#6C5CE7" stroke-width="1.6" marker-end="url(#arr)"/>
+        <line x1="406" y1="70" x2="394" y2="70" stroke="#6C5CE7" stroke-width="1.6" marker-end="url(#arr)"/>
+        <path d="M 110 95 Q 280 120 420 96" fill="none" stroke="#6C5CE7" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+
+        <!-- Shared Layer Boxes -->
+        <g font-size="10.5" text-anchor="middle">
+          <rect x="38" y="210" width="210" height="56" rx="8" fill="#FFFFFF" stroke="#6C5CE7" stroke-width="2"/>
+          <text x="143" y="232" fill="#1B1D36" font-weight="700">BaseActivity.kt</text>
+          <text x="143" y="248" fill="#5A5E7A" font-size="8.7">Theme • Bottom Bar • UI Builders</text>
+          <text x="143" y="260" fill="#5A5E7A" font-size="8.4">Manages db = Database(this)</text>
+
+          <rect x="285" y="210" width="180" height="56" rx="8" fill="#FFFFFF" stroke="#00A8A3" stroke-width="2"/>
+          <text x="375" y="232" fill="#1B1D36" font-weight="700">Charts.kt</text>
+          <text x="375" y="248" fill="#5A5E7A" font-size="8.7">RingView (ValueAnimator)</text>
+          <text x="375" y="260" fill="#5A5E7A" font-size="8.4">BarView (Canvas 7-day chart)</text>
+
+          <rect x="502" y="210" width="280" height="56" rx="8" fill="#FFFFFF" stroke="#00A8A3" stroke-width="2"/>
+          <text x="642" y="232" fill="#1B1D36" font-weight="700">Rules.kt (Pure Kotlin)</text>
+          <text x="642" y="248" fill="#5A5E7A" font-size="8.7">UTC Dates • Filter • 75% Attendance</text>
+          <text x="642" y="260" fill="#5A5E7A" font-size="8.4">GPA &amp; CGPA Math • No Android Imports</text>
+        </g>
+
+        <!-- Arrows Top -> Middle -->
+        <line x1="143" y1="160" x2="143" y2="207" stroke="#6C5CE7" stroke-width="1.8" marker-end="url(#arr)"/>
+        <line x1="375" y1="160" x2="375" y2="207" stroke="#00A8A3" stroke-width="1.8" marker-end="url(#arrT)"/>
+        <line x1="642" y1="160" x2="642" y2="207" stroke="#00A8A3" stroke-width="1.8" marker-end="url(#arrT)"/>
+
+        <!-- Data Layer Boxes -->
+        <g font-size="10.2" text-anchor="middle">
+          <rect x="38" y="335" width="160" height="68" rx="8" fill="#FFFFFF" stroke="#2C2E4A" stroke-width="1.8"/>
+          <text x="118" y="358" fill="#1B1D36" font-weight="700">Models.kt</text>
+          <text x="118" y="374" fill="#5A5E7A" font-size="8.6">Task • Subject • Course</text>
+          <text x="118" y="388" fill="#5A5E7A" font-size="8.3">Kotlin data classes</text>
+
+          <rect x="234" y="335" width="190" height="68" rx="8" fill="#1B1D36"/>
+          <text x="329" y="358" fill="#FFFFFF" font-weight="700">Database.kt</text>
+          <text x="329" y="374" fill="#00CEC9" font-size="8.6">SQLiteOpenHelper v1</text>
+          <text x="329" y="388" fill="#C7CAE3" font-size="8.3">read() • save() • delete()</text>
+
+          <rect x="460" y="335" width="170" height="68" rx="8" fill="#6C5CE7"/>
+          <text x="545" y="358" fill="#FFFFFF" font-weight="700">SQLite: campus.db</text>
+          <text x="545" y="374" fill="#EAE6FF" font-size="8.5">tasks • subjects</text>
+          <text x="545" y="388" fill="#EAE6FF" font-size="8.5">courses • sessions</text>
+
+          <rect x="652" y="335" width="142" height="68" rx="8" fill="#007E7A"/>
+          <text x="723" y="358" fill="#FFFFFF" font-weight="700">SharedPreferences</text>
+          <text x="723" y="374" fill="#D5F8F6" font-size="8.5">"gpa": cgpa, credits</text>
+          <text x="723" y="388" fill="#D5F8F6" font-size="8.5">"focus": end, minutes</text>
+        </g>
+
+        <!-- Arrows Middle -> Data -->
+        <line x1="175" y1="266" x2="290" y2="332" stroke="#6C5CE7" stroke-width="1.8" marker-end="url(#arr)"/>
+        <line x1="424" y1="369" x2="457" y2="369" stroke="#6C5CE7" stroke-width="1.8" marker-end="url(#arr)"/>
+        <line x1="234" y1="369" x2="201" y2="369" stroke="#00A8A3" stroke-width="1.8" marker-end="url(#arrT)"/>
+        <line x1="723" y1="266" x2="723" y2="332" stroke="#00A8A3" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrT)"/>
+      </svg>
+      <div class="caption">Figure 1: CampusPro layered architecture, navigation links, custom Canvas views, and offline storage flow.</div>
+    </div>
+
+    <!-- 3. DATABASE SCHEMA -->
+    <h2><span class="sec-num">3.</span> Database Schema &amp; SharedPreferences</h2>
+    <p>
+      <code>Database.kt</code> initializes <code>campus.db</code> (version <code>1</code>) using <code>SQLiteOpenHelper</code>.
+      All queries use bound <code>?</code> parameters and close cursors automatically via Kotlin's <code>.use { }</code>.
+    </p>
+
+    <h3>SQLite Tables (<code>campus.db</code>)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:16%;">Table</th>
+          <th style="width:52%;">Columns &amp; Exact SQLite Types</th>
+          <th style="width:32%;">Ordering / Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>tasks</code></td>
+          <td>
+            <code>id INTEGER PRIMARY KEY AUTOINCREMENT</code>,
+            <code>title TEXT</code>,
+            <code>subject TEXT</code>,
+            <code>due_date TEXT</code> (<code>yyyy-MM-dd</code>),
+            <code>priority TEXT</code> (<code>High</code>/<code>Medium</code>/<code>Low</code>),
+            <code>notes TEXT</code>,
+            <code>is_done INTEGER</code> (<code>0</code> or <code>1</code>)
+          </td>
+          <td>Queried with <code>ORDER BY is_done, due_date</code>. Mapped to <code>Task</code> data class.</td>
+        </tr>
+        <tr>
+          <td><code>subjects</code></td>
+          <td>
+            <code>id INTEGER PRIMARY KEY AUTOINCREMENT</code>,
+            <code>name TEXT</code>,
+            <code>present INTEGER</code>,
+            <code>absent INTEGER</code>
+          </td>
+          <td>Queried with <code>ORDER BY name</code>. Mapped to <code>Subject</code> data class.</td>
+        </tr>
+        <tr>
+          <td><code>courses</code></td>
+          <td>
+            <code>id INTEGER PRIMARY KEY AUTOINCREMENT</code>,
+            <code>name TEXT</code>,
+            <code>credits INTEGER</code> (<code>1</code>–<code>4</code>),
+            <code>grade TEXT</code> (<code>A</code>..<code>F</code>)
+          </td>
+          <td>Queried with <code>ORDER BY id</code>. Mapped to <code>Course</code> data class.</td>
+        </tr>
+        <tr>
+          <td><code>sessions</code></td>
+          <td>
+            <code>id INTEGER PRIMARY KEY AUTOINCREMENT</code>,
+            <code>date TEXT</code> (<code>yyyy-MM-dd</code>),
+            <code>minutes INTEGER</code>
+          </td>
+          <td>Aggregated via <code>SELECT TOTAL(minutes) FROM sessions WHERE date = ?</code> (returns <code>0</code> if empty).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>SharedPreferences Storage</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%;">Prefs File</th>
+          <th style="width:16%;">Key</th>
+          <th style="width:14%;">Type</th>
+          <th style="width:50%;">Purpose &amp; Owning Screen</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>"gpa"</code></td>
+          <td><code>cgpa</code></td>
+          <td><code>String</code></td>
+          <td>Stores previous cumulative GPA entered by the user (<code>GpaActivity.kt</code>).</td>
+        </tr>
+        <tr>
+          <td><code>"gpa"</code></td>
+          <td><code>credits</code></td>
+          <td><code>String</code></td>
+          <td>Stores previous completed credit hours (<code>GpaActivity.kt</code>).</td>
+        </tr>
+        <tr>
+          <td><code>"focus"</code></td>
+          <td><code>end</code></td>
+          <td><code>Long</code></td>
+          <td>Target epoch millisecond timestamp when the running timer ends (<code>0L</code> if idle) (<code>FocusActivity.kt</code>).</td>
+        </tr>
+        <tr>
+          <td><code>"focus"</code></td>
+          <td><code>minutes</code></td>
+          <td><code>Int</code></td>
+          <td>Selected session duration (<code>25</code>, <code>45</code>, or <code>60</code>; defaults to <code>25</code>) (<code>FocusActivity.kt</code>).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 4. SCREEN-BY-SCREEN -->
+    <div class="page-break"></div>
+    <h2><span class="sec-num">4.</span> Screen-by-Screen UI &amp; Feature Documentation</h2>
+    <p>
+      CampusPro contains <strong>no XML layout files</strong> (<code>res/layout/</code> is intentionally absent). Every
+      screen is built programmatically in Kotlin using helper methods from <code>BaseActivity.kt</code>, ensuring a
+      consistent dark surface palette (<code>#0F1020</code> background, <code>#1B1D36</code> cards, <code>#6C5CE7</code>
+      purple, <code>#00CEC9</code> teal, <code>#FF6B6B</code> red).
+    </p>
+
+    <div class="screen-card">
+      <div>
+        <h3>4.1 DashboardActivity (Home — Tab 0, Launcher)</h3>
+        <ul>
+          <li>Rebuilt in <code>onResume()</code> so every counter stays fresh after returning from other tabs.</li>
+          <li>Time-based greeting (<code>Good morning</code> / <code>afternoon</code> / <code>evening</code> 👋) plus formatted date (<code>d MMMM</code>).</li>
+          <li>Animated <code>RingView</code> showing percentage of completed tasks.</li>
+          <li>2×2 summary tiles: <strong>Pending</strong>, <strong>Overdue</strong>, <strong>Attendance</strong>, and <strong>Semester GPA</strong> (<code>--</code> when empty).</li>
+          <li><strong>Next deadlines</strong> section displaying up to 3 pending clickable <code>taskCard</code>s.</li>
+          <li><strong>Focus minutes, last 7 days</strong> card rendering a 7-column <code>BarView</code>.</li>
+          <li><strong>About / Team</strong> button at the bottom opening the team dialog.</li>
+        </ul>
+      </div>
+      <div class="shot-box">
+        <span class="shot-tag">Screenshot</span>
+        <strong>DashboardActivity</strong><br>Greeting, RingView, 4 KPI tiles, Next deadlines &amp; 7-day BarView
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <div>
+        <h3>4.2 About / Team Dialog (AlertDialog on Dashboard)</h3>
+        <ul>
+          <li>Triggered by tapping the <code>About / Team</code> card-styled button on <code>DashboardActivity</code>.</li>
+          <li>Uses native <code>AlertDialog.Builder(this)</code> with a <code>Close</code> button.</li>
+          <li>Displays:
+            <ul>
+              <li><code>App: CampusPro (Android Kotlin, offline SQLite)</code></li>
+              <li><code>1. Makhdoom Hassan Abbas — 1122/FOC/BSIT/F23</code></li>
+              <li><code>2. Abdullah Ijaz — 1112/FOC/BSIT/F23</code></li>
+              <li><code>3. Sardar Fahad Ali — 1165/FOC/BSIT/F23</code></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="shot-box">
+        <span class="shot-tag">Screenshot</span>
+        <strong>About / Team Dialog</strong><br>AlertDialog displaying app description and 3 group members
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <div>
+        <h3>4.3 TasksActivity (My Tasks — Tab 1)</h3>
+        <ul>
+          <li><code>+ New task</code> button opens <code>TaskFormActivity</code>.</li>
+          <li>Search <code>EditText</code> filters tasks live on every keystroke via <code>TextWatcher</code> (matches title or subject, case-insensitive).</li>
+          <li>Row of 4 equal-width filter chip buttons: <code>All</code>, <code>Pending</code>, <code>Done</code>, <code>Overdue</code> (active chip highlighted in Teal).</li>
+          <li>Selected filter persists across rotation via <code>onSaveInstanceState</code>.</li>
+          <li>Empty state shows <code>"No tasks here."</code>; tapping any <code>taskCard</code> opens <code>TaskDetailActivity</code>.</li>
+        </ul>
+      </div>
+      <div class="shot-box">
+        <span class="shot-tag">Screenshot</span>
+        <strong>TasksActivity</strong><br>Search bar, filter chips &amp; scrollable task cards
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <div>
+        <h3>4.4 TaskFormActivity (New / Edit Task — No Bottom Bar)</h3>
+        <ul>
+          <li>Reused for both creation (<code>"New Task"</code>) and editing (<code>"Edit Task"</code> when intent extra <code>"id"</code> finds a task).</li>
+          <li>Inputs: Title (auto-capitalizes sentences), Subject, <code>DatePickerDialog</code> due date button (<code>yyyy-MM-dd</code>), Priority <code>Spinner</code> (<code>High</code>, <code>Medium</code>, <code>Low</code>), and optional multi-line Notes.</li>
+          <li>Assigns explicit IDs (<code>1</code>–<code>4</code>) so Android preserves typed values across rotation, and saves <code>dueDate</code> in <code>onSaveInstanceState</code>.</li>
+          <li>Validates that title, subject, and due date are non-empty before saving (shows a short <code>Toast</code> on error).</li>
+        </ul>
+      </div>
+      <div class="shot-box">
+        <span class="shot-tag">Screenshot</span>
+        <strong>TaskFormActivity</strong><br>Title, Subject, DatePicker button, Priority spinner &amp; Notes
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <div>
+        <h3>4.5 TaskDetailActivity (Task Details — No Bottom Bar)</h3>
+        <ul>
+          <li>Loads task by intent extra <code>"id"</code> in <code>onResume()</code>; closes via <code>finish()</code> if missing.</li>
+          <li>Detail card displays title, subject, due date, priority, relative due status text (<code>Due today</code>, <code>Overdue by N day(s)</code>, etc.), and optional notes.</li>
+          <li>Action buttons: <strong>Mark as completed / pending</strong> (Teal), <strong>Edit</strong> (Purple), <strong>Share with group</strong> (opens system chooser via <code>Intent.ACTION_SEND</code>), and <strong>Delete</strong> (Red, with <code>AlertDialog</code> confirmation).</li>
+        </ul>
+      </div>
+      <div class="shot-box">
+        <span class="shot-tag">Screenshot</span>
+        <strong>TaskDetailActivity</strong><br>Task details card with Complete, Edit, Share &amp; Delete actions
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <div>
+        <h3>4.6 AttendanceActivity (Attendance — Tab 2)</h3>
+        <ul>
+          <li><code>+ Add subject</code> button opens an <code>AlertDialog</code> with a text field to add a new subject.</li>
+          <li>Each subject card displays name, percentage, horizontal <code>ProgressBar</code> tinted Teal (≥ 75%) or Red (&lt; 75%), present/absent totals, and 75%-rule advice from <code>Rules.attendanceAdvice()</code>.</li>
+          <li>Side-by-side <code>Present</code> and <code>Absent</code> buttons increment counts immediately and redraw the list.</li>
+          <li>Long-pressing a card opens a confirmation <code>AlertDialog</code> to delete that subject.</li>
+        </ul>
+      </div>
+      <div class="shot-box">
+        <span class="shot-tag">Screenshot</span>
+        <strong>AttendanceActivity</strong><br>Subject cards, tinted progress bars &amp; Present/Absent buttons
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <div>
+        <h3>4.7 GpaActivity (GPA Calculator — Tab 3)</h3>
+        <ul>
+          <li>Animated <code>RingView</code> displaying semester GPA scaled to <code>gpa / 4</code>.</li>
+          <li>Course entry form: Course name, credit-hours <code>Spinner</code> (<code>1</code>–<code>4</code>, defaults to 3 credits), and grade <code>Spinner</code> (<code>A</code>, <code>B+</code>, <code>B</code>, <code>C+</code>, <code>C</code>, <code>D+</code>, <code>D</code>, <code>F</code>).</li>
+          <li>Course cards show name, grade, and credit hours; <strong>tapping a card removes the course</strong> and recalculates GPA.</li>
+          <li><strong>Expected CGPA</strong> section accepts previous CGPA (<code>0–4</code>) and previous credit hours, saves them to <code>SharedPreferences("gpa")</code>, and outputs projected CGPA.</li>
+        </ul>
+      </div>
+      <div class="shot-box">
+        <span class="shot-tag">Screenshot</span>
+        <strong>GpaActivity</strong><br>GPA RingView, add-course form, course list &amp; CGPA calculator
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <div>
+        <h3>4.8 FocusActivity (Focus Timer — Tab 4)</h3>
+        <ul>
+          <li>Large 280dp <code>RingView</code> displaying remaining time (<code>M:SS</code>) and progress sweep.</li>
+          <li>When idle: offers <code>25 min</code>, <code>45 min</code>, and <code>60 min</code> start buttons and clears <code>FLAG_KEEP_SCREEN_ON</code>.</li>
+          <li>When running: sets <code>FLAG_KEEP_SCREEN_ON</code>, shows a red <code>Give up</code> button, and drives updates every 500 ms via <code>CountDownTimer</code> computed from the saved end timestamp.</li>
+          <li>On completion: removes <code>"end"</code> from prefs, inserts session into SQLite (<code>db.addSession</code>), shows a completion <code>Toast</code>, and refreshes <code>"Today: X focus minutes"</code>.</li>
+        </ul>
+      </div>
+      <div class="shot-box">
+        <span class="shot-tag">Screenshot</span>
+        <strong>FocusActivity</strong><br>Countdown RingView, 25/45/60 min buttons &amp; today's total
+      </div>
+    </div>
+
+    <!-- 5. FILE-BY-FILE BREAKDOWN -->
+    <div class="page-break"></div>
+    <h2><span class="sec-num">5.</span> File-by-File Code Breakdown (12 .kt, 4 .xml, 3 .gradle)</h2>
+    <p>Every source, resource, and build file in the project is summarized below with a short excerpt from the actual code.</p>
+
+    <h3>5.1 Kotlin Source Files (<code>app/src/main/java/com/hassan/campuspro/</code>)</h3>
+
+    <div class="file-item">
+      <div class="file-head"><strong>1. Models.kt</strong><span class="file-tag">Kotlin • 16 lines</span></div>
+      <p>Defines immutable <code>data class</code> representations for the 3 entity tables (<code>tasks</code>, <code>subjects</code>, <code>courses</code>).</p>
+      <pre>data class Task(val id: Long = 0, val title: String, val subject: String,
+    val dueDate: String, val priority: String, val notes: String = "", val isDone: Boolean = false)
+data class Subject(val id: Long = 0, val name: String, val present: Int = 0, val absent: Int = 0)
+data class Course(val id: Long = 0, val name: String, val credits: Int, val grade: String)</pre>
+    </div>
+
+    <div class="file-item">
+      <div class="file-head"><strong>2. Database.kt</strong><span class="file-tag">Kotlin • 96 lines</span></div>
+      <p>Manages <code>campus.db</code> (v1) with generic <code>read()</code>, <code>save()</code>, and <code>delete()</code> helpers plus table-specific CRUD and focus-minute totals.</p>
+      <pre>private fun save(table: String, id: Long, values: ContentValues) {
+    if (id == 0L) writableDatabase.insert(table, null, values)
+    else writableDatabase.update(table, values, "id = ?", arrayOf(id.toString()))
+}
+fun minutesOn(date: String): Int =
+    read("SELECT TOTAL(minutes) FROM sessions WHERE date = ?", date) { it.getInt(0) }.first()</pre>
+    </div>
+
+    <div class="file-item">
+      <div class="file-head"><strong>3. Rules.kt</strong><span class="file-tag">Kotlin • 91 lines</span></div>
+      <p>Pure Kotlin calculations (zero Android imports): UTC date math, task search/filter, 75% attendance rules, and weighted GPA/CGPA using <code>sumOf</code>.</p>
+      <pre>fun canMiss(present: Int, absent: Int): Int =
+    maxOf(0, present * 100 / REQUIRED - present - absent)
+fun mustAttend(present: Int, absent: Int): Int = maxOf(0, 3 * absent - present)
+fun gpa(courses: List&lt;Course&gt;): Double {
+    val credits = courses.sumOf { it.credits }
+    return if (credits == 0) 0.0 else courses.sumOf { points(it.grade) * it.credits } / credits
+}</pre>
+    </div>
+
+    <div class="file-item">
+      <div class="file-head"><strong>4. BaseActivity.kt</strong><span class="file-tag">Kotlin • 169 lines</span></div>
+      <p>Shared parent extending <code>android.app.Activity</code>; defines color constants, DB lifecycle, scrolling <code>page()</code>, 5-tab bottom bar, and UI helpers.</p>
+      <pre>fun page(title: String, tab: Int = -1): LinearLayout {
+    val root = column(this).apply { setBackgroundColor(Color.parseColor(BG)) }
+    val content = column(this).apply { setPadding(dp(16), dp(16), dp(16), dp(24)) }
+    content.addView(text(title, 26, WHITE, true))
+    root.addView(ScrollView(this).apply { addView(content) }, LinearLayout.LayoutParams(-1, 0, 1f))
+    if (tab &gt;= 0) root.addView(bottomBar(tab))
+    setContentView(root); return content
+}</pre>
+    </div>
+
+    <div class="file-item">
+      <div class="file-head"><strong>5. Charts.kt</strong><span class="file-tag">Kotlin • 85 lines</span></div>
+      <p>Custom Canvas views: animated <code>RingView</code> (900 ms <code>ValueAnimator</code>) and 7-day <code>BarView</code> (using <code>values.maxOrNull() ?: 0</code>).</p>
+      <pre>val animator = ValueAnimator.ofFloat(0f, value)
+animator.duration = 900
+animator.addUpdateListener {
+    progress = it.animatedValue as Float
+    invalidate()
+}
+animator.start()</pre>
+    </div>
+
+    <div class="file-item">
+      <div class="file-head"><strong>6. DashboardActivity.kt</strong><span class="file-tag">Kotlin • 77 lines</span></div>
+      <p>Launcher Home screen refreshed in <code>onResume()</code> with KPI tiles, completion ring, upcoming deadlines, 7-day bar chart, and the About/Team dialog.</p>
+      <pre>screen.add(button("About / Team", CARD) { showAboutDialog() }, top = 20)</pre>
+    </div>
+
+    <div class="file-item">
+      <div class="file-head"><strong>7. TasksActivity.kt</strong><span class="file-tag">Kotlin • 69 lines</span></div>
+      <p>Displays searchable, filterable task cards with rotation-safe filter selection via <code>onSaveInstanceState</code>.</p>
+      <pre>val shown = Rules.filter(db.tasks(), filter, query, Rules.today())
+if (shown.isEmpty()) list.add(text("No tasks here.", 14, SOFT))
+for (task in shown) list.add(taskCard(task))</pre>
+    </div>
+
+    <div class="file-item">
+      <div class="file-head"><strong>8. TaskFormActivity.kt</strong><span class="file-tag">Kotlin • 74 lines</span></div>
+      <p>Add/Edit task form with <code>DatePickerDialog</code>, priority <code>Spinner</code>, manual rotation IDs (<code>1–4</code>), and required-field validation.</p>
+      <pre>DatePickerDialog(this, DatePickerDialog.OnDateSetListener { _, year, month, day -&gt;
+    dueDate = String.format(Locale.US, "%04d-%02d-%02d", year, month + 1, day)
+    dateButton.text = dueDate
+}, now.get(Calendar.YEAR), now.get(Calendar.MONTH), now.get(Calendar.DAY_OF_MONTH)).show()</pre>
+    </div>
+
+    <div class="file-item">
+      <div class="file-head"><strong>9. TaskDetailActivity.kt</strong><span class="file-tag">Kotlin • 52 lines</span></div>
+      <p>Single-task screen supporting completion toggle, edit navigation, plain-text sharing via <code>ACTION_SEND</code>, and confirmed deletion.</p>
+      <pre>val send = Intent(Intent.ACTION_SEND)
+send.type = "text/plain"
+send.putExtra(Intent.EXTRA_TEXT, "${task.title} (${task.subject}) is due on ${task.dueDate}")
+startActivity(Intent.createChooser(send, "Share task"))</pre>
+    </div>
+
+    <div class="file-item">
+      <div class="file-head"><strong>10. AttendanceActivity.kt</strong><span class="file-tag">Kotlin • 74 lines</span></div>
+      <p>Per-subject 75% attendance tracker with integer cross-multiplication check, tinted horizontal <code>ProgressBar</code>, and long-press delete dialog.</p>
+      <pre>val safe = s.present * 4 &gt;= (s.present + s.absent) * 3
+bar.progressTintList = ColorStateList.valueOf(Color.parseColor(if (safe) TEAL else RED))</pre>
+    </div>
+
+    <div class="file-item">
+      <div class="file-head"><strong>11. GpaActivity.kt</strong><span class="file-tag">Kotlin • 87 lines</span></div>
+      <p>Semester GPA ring, course entry &amp; tap-to-delete list, and expected CGPA calculator backed by <code>SharedPreferences("gpa")</code>.</p>
+      <pre>val prefs = getSharedPreferences("gpa", Context.MODE_PRIVATE)
+oldCgpa.setText(prefs.getString("cgpa", ""))
+result.text = "Your CGPA will be ${two(Rules.cgpa(cgpa, hours, courses))}"</pre>
+    </div>
+
+    <div class="file-item">
+      <div class="file-head"><strong>12. FocusActivity.kt</strong><span class="file-tag">Kotlin • 90 lines</span></div>
+      <p>Pomodoro timer saving absolute end timestamp in <code>SharedPreferences("focus")</code>, keeping screen awake, and recording finished minutes to SQLite.</p>
+      <pre>private fun start(minutes: Int) {
+    prefs.edit().putInt("minutes", minutes)
+        .putLong("end", System.currentTimeMillis() + minutes * 60000L).apply()
+    show()
+}</pre>
+    </div>
+
+    <h3>5.2 XML &amp; Resource Files (4 files)</h3>
+
+    <div class="file-item xml">
+      <div class="file-head"><strong>1. app/src/main/AndroidManifest.xml</strong><span class="file-tag">XML • 20 lines</span></div>
+      <p>Declares app icon, label, theme, launcher <code>.DashboardActivity</code> (<code>android:exported="true"</code>), and the 6 internal activities.</p>
+      <pre>&lt;activity android:name=".DashboardActivity" android:exported="true"&gt;
+    &lt;intent-filter&gt;
+        &lt;action android:name="android.intent.action.MAIN" /&gt;
+        &lt;category android:name="android.intent.category.LAUNCHER" /&gt;
+    &lt;/intent-filter&gt;
+&lt;/activity&gt;</pre>
+    </div>
+
+    <div class="file-item xml">
+      <div class="file-head"><strong>2. app/src/main/res/drawable/ic_launcher.xml</strong><span class="file-tag">XML • 8 lines</span></div>
+      <p>48×48dp vector app icon (purple circle <code>#6C5CE7</code> with white checkmark stroke), natively supported from API 21+.</p>
+      <pre>&lt;vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48"&gt;
+    &lt;path android:fillColor="#6C5CE7" android:pathData="M24,2a22,22 0,1 0,0.1 0z" /&gt;
+&lt;/vector&gt;</pre>
+    </div>
+
+    <div class="file-item xml">
+      <div class="file-head"><strong>3. app/src/main/res/values/strings.xml</strong><span class="file-tag">XML • 3 lines</span></div>
+      <p>Defines the launcher display name <code>Campus Pro</code>.</p>
+      <pre>&lt;resources&gt;&lt;string name="app_name"&gt;Campus Pro&lt;/string&gt;&lt;/resources&gt;</pre>
+    </div>
+
+    <div class="file-item xml">
+      <div class="file-head"><strong>4. app/src/main/res/values/styles.xml</strong><span class="file-tag">XML • 8 lines</span></div>
+      <p>Sets <code>AppTheme</code> inheriting <code>android:Theme.Material.NoActionBar</code> with purple/teal accents and dark status bar color.</p>
+      <pre>&lt;style name="AppTheme" parent="android:Theme.Material.NoActionBar"&gt;
+    &lt;item name="android:colorPrimary"&gt;#6C5CE7&lt;/item&gt;
+    &lt;item name="android:colorAccent"&gt;#00CEC9&lt;/item&gt;
+&lt;/style&gt;</pre>
+    </div>
+
+    <h3>5.3 Gradle Build Configuration Files (3 files)</h3>
+
+    <div class="file-item gradle">
+      <div class="file-head"><strong>1. build.gradle (root)</strong><span class="file-tag">Gradle • 3 lines</span></div>
+      <p>Applies Android Gradle Plugin <code>9.4.1</code> at root with <code>apply false</code> (built-in Kotlin support handles Kotlin compilation).</p>
+      <pre>plugins {
+    id 'com.android.application' version '9.4.1' apply false
+}</pre>
+    </div>
+
+    <div class="file-item gradle">
+      <div class="file-head"><strong>2. settings.gradle</strong><span class="file-tag">Gradle • 4 lines</span></div>
+      <p>Configures plugin/dependency repositories (<code>google()</code>, <code>mavenCentral()</code>, <code>gradlePluginPortal()</code>) and includes <code>:app</code>.</p>
+      <pre>rootProject.name = "CampusPro"
+include ':app'</pre>
+    </div>
+
+    <div class="file-item gradle">
+      <div class="file-head"><strong>3. app/build.gradle</strong><span class="file-tag">Gradle • 18 lines</span></div>
+      <p>Defines namespace, SDK levels (<code>compileSdk 37</code>, <code>minSdk 21</code>, <code>targetSdk 34</code>), version info, and Java <code>17</code> target. Zero external dependencies.</p>
+      <pre>android {
+    namespace 'com.hassan.campuspro'
+    compileSdk 37
+    defaultConfig { applicationId 'com.hassan.campuspro'; minSdk 21; targetSdk 34 }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}</pre>
+    </div>
+
+    <!-- 6. LIMITATIONS, TESTING, BUILD -->
+    <h2><span class="sec-num">6.</span> Known Minor Notes / Limitations</h2>
+    <div class="callout warn">
+      All items below are documented transparently from the inspected codebase and do <strong>not</strong> block compilation or core functionality:
+    </div>
+    <ul>
+      <li><strong>Single-tap course deletion:</strong> In <code>GpaActivity.kt</code>, tapping a course card deletes it immediately without a confirmation dialog (unlike <code>TaskDetailActivity</code> and <code>AttendanceActivity</code>, which use <code>AlertDialog</code>).</li>
+      <li><strong>Deprecated API warning:</strong> <code>BaseActivity.kt:82</code> calls <code>overridePendingTransition(0, 0)</code>, which is deprecated in Java/API 34+ (non-blocking compiler warning).</li>
+      <li><strong>Nullable parse warning:</strong> <code>Rules.kt:27-30</code> accesses <code>.time</code> directly on <code>formatter().parse(...)</code>, emitting a nullable receiver warning for <code>Date?</code> (safe for UI-generated <code>yyyy-MM-dd</code> strings, non-blocking).</li>
+      <li><strong>No unit test files yet:</strong> Although <code>Rules.kt</code> has zero Android imports and is structured for isolated unit testing, <code>app/src/test/</code> has not been added yet.</li>
+      <li><strong>Minor UX details:</strong> <code>TaskFormActivity.pickDate()</code> defaults the calendar picker to today's date even when editing an existing task; <code>GpaActivity</code> validates <code>cgpa &gt; 4</code> but does not reject negative CGPA or negative credit hours.</li>
+      <li><strong>Database schema upgrades:</strong> <code>Database.onUpgrade()</code> is intentionally empty since the database is currently at version <code>1</code>.</li>
+      <li><strong>Manual view IDs:</strong> <code>TaskFormActivity.kt</code> assigns raw integer IDs (<code>1</code>–<code>4</code>) instead of XML resource IDs to retain typed text across rotation.</li>
+    </ul>
+
+    <h2><span class="sec-num">7.</span> Manual Testing Checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:7%;">Done</th>
+          <th style="width:24%;">Area</th>
+          <th style="width:69%;">Verification Step &amp; Expected Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="chk">[ ]</span></td><td>Dashboard</td><td>Launch app; verify greeting, completion ring, 4 KPI tiles, up to 3 next deadlines, 7-day bar chart, and About/Team dialog showing all 3 roll numbers.</td></tr>
+        <tr><td><span class="chk">[ ]</span></td><td>Add Task</td><td>Tap <code>+ New task</code>, submit empty form (expect validation Toast), then enter title, subject, due date, priority, and notes; verify it persists after app restart.</td></tr>
+        <tr><td><span class="chk">[ ]</span></td><td>Search &amp; Filter</td><td>Type partial title/subject in search box and switch chips (<code>All</code>, <code>Pending</code>, <code>Done</code>, <code>Overdue</code>); rotate device and confirm selected filter stays active.</td></tr>
+        <tr><td><span class="chk">[ ]</span></td><td>Task Detail</td><td>Open a task; toggle complete/pending, edit fields, tap <code>Share with group</code> (verify chooser opens with plain text), and delete via confirmation dialog.</td></tr>
+        <tr><td><span class="chk">[ ]</span></td><td>Attendance</td><td>Add a subject; tap <code>Present</code> 3× and <code>Absent</code> 1× (expect 75%, Teal bar, <code>"Safe: you can miss 0 more"</code>). Tap <code>Absent</code> once more (expect 60%, Red bar, warning). Long-press to delete.</td></tr>
+        <tr><td><span class="chk">[ ]</span></td><td>GPA &amp; CGPA</td><td>Add two courses (e.g., 3 cr A = 4.0 and 3 cr B = 3.0 → expect <code>3.50</code>). Enter previous CGPA/credits, verify expected CGPA and persistence across restart. Tap a course to remove it.</td></tr>
+        <tr><td><span class="chk">[ ]</span></td><td>Focus Timer</td><td>Start a 25-min timer, navigate to another tab or rotate screen, return to Focus; confirm remaining time is accurate and screen stays awake. Test <code>Give up</code> and verify completion increments today's minutes &amp; Dashboard bar chart.</td></tr>
+      </tbody>
+    </table>
+
+    <h2><span class="sec-num">8.</span> Build &amp; Run Steps</h2>
+    <ol>
+      <li>Open a terminal inside the Gradle project root: <code>CampusPro_Source/CampusPro/</code>.</li>
+      <li>Ensure <code>local.properties</code> exists pointing <code>sdk.dir</code> to your Android SDK (containing platform <code>android-37.0</code> and build-tools <code>36.0.0</code>).</li>
+      <li>Run the Gradle wrapper to assemble the debug APK:
+        <pre>.\gradlew.bat :app:assembleDebug</pre>
+        <em>(On macOS/Linux, run <code>./gradlew :app:assembleDebug</code>.)</em>
+      </li>
+      <li>Locate the generated APK at <code>app/build/outputs/apk/debug/app-debug.apk</code> (<code>962,485</code> bytes / <code>0.92 MB</code>).</li>
+      <li>Install onto an Android 5.0+ (API 21+) device or emulator via Android Studio or:
+        <pre>adb install -r app\build\outputs\apk\debug\app-debug.apk</pre>
+      </li>
+    </ol>
+
+    <div class="doc-footer">
+      <span>CampusPro Project Report &bull; <code>com.hassan.campuspro</code></span>
+      <span>Print tip: Open in Chrome/Edge &rarr; <strong>Ctrl + P</strong> &rarr; Save as PDF (A4, Background graphics ON)</span>
+    </div>
+  </main>
+
+</body>
+</html>

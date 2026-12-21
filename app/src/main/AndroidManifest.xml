@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application
+        android:label="@string/app_name"
+        android:icon="@drawable/ic_launcher"
+        android:theme="@style/AppTheme">
+        <activity android:name=".DashboardActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".TasksActivity" />
+        <activity android:name=".TaskFormActivity" />
+        <activity android:name=".TaskDetailActivity" />
+        <activity android:name=".AttendanceActivity" />
+        <activity android:name=".GpaActivity" />
+        <activity android:name=".FocusActivity" />
+    </application>
+</manifest>
